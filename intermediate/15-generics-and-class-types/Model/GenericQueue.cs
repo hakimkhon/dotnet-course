@@ -1,8 +1,31 @@
 namespace Generics.Models;
+
 public class GenericQueue<T>
 {
+    private List<T> _items = new();
+
     public void Enqueue(T item)
     {
-        //  List<T>;
+        _items.Add(item);
     }
+
+    public T Dequeue()
+    {
+        if (_items.Count == 0)
+            throw new InvalidOperationException("Navbat bo'sh");
+
+        T first = _items[0];
+        _items.RemoveAt(0);
+        return first;
+    }
+
+    public T Peek()
+    {
+        if (_items.Count == 0)
+            throw new InvalidOperationException("Navbat bo'sh");
+
+        return _items[0];
+    }
+
+    public int Count => _items.Count;
 }

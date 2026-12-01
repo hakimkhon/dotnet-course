@@ -20,6 +20,21 @@ internal class Program
         // obekt1.Describe();
         // obekt2.Describe();
 
-        
+        // Task 03
+        var navbat1 = new GenericQueue<string>();
+        navbat1.Dequeue();
+        navbat1.Peek();
+        navbat1.Enqueue("Birinchi");
+        navbat1.Enqueue("Ikkinchi");
+        navbat1.Enqueue("uchinchi");
+        navbat1.Dequeue();
+
+        var navbat2 = new GenericQueue<int>();
+
+        navbat2.Enqueue(23);
+        navbat2.Enqueue(33);
+        navbat2.Enqueue(43);
+        navbat2.Peek();
+        navbat2.Dequeue();
     }
 }
