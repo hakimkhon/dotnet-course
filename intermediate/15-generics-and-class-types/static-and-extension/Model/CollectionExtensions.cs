@@ -14,8 +14,13 @@ public static class CollectionExtensions
         return count;
     }
 
-    // public static List<T> TakeFirst<T>(this List<T> items, int count)
-    // {
-        
-    // }
+    public static List<T> TakeFirst<T>(this List<T> items, int count)
+    {
+        List<T> values = new List<T>();
+        for (int i = 0; i < count; i++)
+        {
+            values[i] = items[i];
+        }
+        return values;
+    }
 }
