@@ -16,7 +16,7 @@ public static class CollectionExtensions
 
     public static List<T> TakeFirst<T>(this List<T> items, int count)
     {
-        List<T> values = new List<T>();
+        List<T> values = [];
         for (int i = 0; i < count; i++)
         {
             values[i] = items[i];
