@@ -5,7 +5,7 @@
     <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>static_and_extension</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
+    <Nullable>disable</Nullable>
   </PropertyGroup>
 
 </Project>
