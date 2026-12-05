@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-namespace Linqs;
+namespace Linqs.Models;
 public class Product
 {
     public int Id { get; init; }
