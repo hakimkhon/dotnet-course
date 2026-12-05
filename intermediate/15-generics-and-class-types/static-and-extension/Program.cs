@@ -19,6 +19,6 @@ internal class Program
         string a = "C#  Course";
         Console.WriteLine("C#  Course".RemoveSpaces());
         Console.WriteLine($"{StringExtensions.IsBlank("")}");
-        Console.WriteLine($"{StringExtensions.RemoveSpaces("C#  Course")}");
+        Console.WriteLine($"{a.RemoveSpaces()}");
     }
 }

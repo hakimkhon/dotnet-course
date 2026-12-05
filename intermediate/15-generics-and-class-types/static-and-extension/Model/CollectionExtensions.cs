@@ -1,6 +1,6 @@
 public static class CollectionExtensions
 {
-    public static bool HasItems<T>(this List<T>? items) => (items.Count == 0) ? true : false;
+    public static bool HasItems<T>(this List<T> items) => (items.Count == 0) ? true : false;
 
     public static int CountGreaterThan(this List<int> numbers, int value)
     {
