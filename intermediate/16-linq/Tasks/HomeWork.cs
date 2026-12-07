@@ -33,6 +33,7 @@ public static class HomeWork
 
         Data.Print(myCategory);
     }
+
     public static void Tasks03()
     {
         var products = Data.Products;
@@ -47,22 +48,6 @@ public static class HomeWork
 
         Data.Print(myProduct);
     }
-
-    // public static void TasksTest()
-    // {
-    //     var products = Data.Products;
-
-    //     var myProduct = products
-    //         .Where(p => p.IsActive)
-    //         .GroupBy(product => product.Brand)
-    //         .OrderBy(group => group.Key)
-    //         .SelectMany(group => group
-    //             .OrderByDescending(product => product.Stock)
-    //             .Take(2))
-    //         .Select(product => $"{product.Brand} - {product.Name}, {product.Stock}, {product.Price}");
-
-    //     Data.Print(myProduct);
-    // }
 
     public static void Tasks04()
     {
@@ -79,6 +64,24 @@ public static class HomeWork
             })
             .Where(p => p.Average >= 4.5)
             .OrderByDescending(p => p.Average);
+
+        Data.Print(myProduct);
+    }
+
+    public static void Tasks05()
+    {
+        var products = Data.Products;
+
+        var myProduct = products
+            .GroupBy(p => p.Brand)
+            .Select(group => new
+            {
+                Brand = group.Key,
+                ProductCount = group.Count(),
+                TotalStockValue = group.Sum(p => p.Stock * p.Price),
+            })
+            .Where(p => p.TotalStockValue > 1_000_000)
+            .OrderByDescending(p => p.TotalStockValue);
 
         Data.Print(myProduct);
     }
