@@ -15,4 +15,9 @@ static class Tasks
         Console.WriteLine("Fayl nomi: " + fileName);
         Console.WriteLine("Fayl kengaytmasi: " + extension);
     }
+
+    public static void Task02()
+    {
+        
+    }
 }
