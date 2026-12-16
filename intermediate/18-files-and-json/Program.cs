@@ -1,5 +1,4 @@
-﻿using System.IO;
-using Files.Tasks;
+﻿using Files.Tasks;
 
 internal class Program
 {
@@ -8,13 +7,8 @@ internal class Program
         // Tasks.Task01();
         // Tasks.Task02();
         // Tasks.Task03();
+        HomeWorks.Task04();
+        HomeWorks.Task005();
 
-        Student student = new Student
-        {
-            Id = 1,
-            Name = "Ali",
-            Age = 20,
-        };
-        Console.WriteLine(student.Name);
     }
 }

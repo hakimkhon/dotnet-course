@@ -39,7 +39,7 @@ static class Tasks
 
     public static void Task03()
     {
-        string folderPath = @"E:\DotNet\dotnet-course\intermediate\18-files-and-json\Data";
+        string folderPath = @"D:\DotNet\dotnet-course\intermediate\18-files-and-json\Data";
         // string filePath = Path.Combine(folderPath, "notes.txt");
         string[] files = Directory.GetFiles(folderPath);
 
