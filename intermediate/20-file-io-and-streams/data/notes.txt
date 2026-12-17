@@ -1,0 +1,3 @@
+Ism: Hakimxon
+Bugun o'rgangan mavzu: C# da Streamlar
+File va FileInfoni qaysi vaziyatda tanlaysiz?
