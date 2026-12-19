@@ -7,8 +7,9 @@ internal class Program
         // Tasks.Task01();
         // Tasks.Task02();
         // Tasks.Task03();
-        HomeWorks.Task04();
-        HomeWorks.Task005();
+        // HomeWorks.Task04();
+        // HomeWorks.Task05();
+       Task06_07.Task06();
 
     }
 }
