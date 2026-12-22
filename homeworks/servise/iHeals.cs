@@ -1,5 +1,10 @@
-public interface iHeals
+namespace Homeworks.Services;
+
+public interface IHeals
 {
-    string message {get;}
-    DateTime dateTime{get; set;}
-} 
+    string CreateMessage(DateTime dateTime);
+
+    void WriteToConsole(string message);
+
+    void WriteToFile(string message, DateTime dateTime);
+}

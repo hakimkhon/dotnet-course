@@ -1,9 +1,13 @@
-﻿namespace Homeworks.Heals;
+﻿namespace Homeworks.Services;
 
 internal class Program
 {
     private static void Main(string[] args)
     {
-        Heals.Run();
+        IHeals service = new HealsService();
+
+        Heals heals = new Heals(service);
+
+        heals.Run();
     }
 }
