@@ -10,7 +10,7 @@ public class HealsService : IHeals
 
     public HealsService()
     {
-        string absolutePath = @"D:\DotNet\dotnet-course\homeworks";
+        string absolutePath = @"E:\DotNet\dotnet-course\homeworks";
         string folder = "data";
 
         _directoryPath = Path.Combine(absolutePath, folder);
@@ -35,6 +35,7 @@ public class HealsService : IHeals
 
     public void WriteToFile(string message, DateTime dateTime)
     {
+        // string test = dateTime.AddDays(-1);
         string fileName = dateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
         string filePath = Path.Combine(_directoryPath, $"{fileName}.txt");

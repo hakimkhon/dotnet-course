@@ -14,7 +14,7 @@ public class Heals
         while (true)
         {
             SendHeartbeat();
-            Thread.Sleep(5000);
+            Thread.Sleep(60000);
         }
     }
 
