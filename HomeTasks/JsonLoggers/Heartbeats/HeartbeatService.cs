@@ -1,8 +1,10 @@
-namespace HomeTasks.TextFileWriter.Heartbeats;
+namespace HomeTasks.JsonLoggers.Heartbeats;
 
 using System;
 using System.IO;
-using System.Globalization;
+using System.Collections.Generic;
+using System.Text.Json;
+using HomeTasks.JsonLoggers.Models;
 
 public class HeartbeatService : IHeartbeatService
 {
@@ -10,7 +12,7 @@ public class HeartbeatService : IHeartbeatService
 
     public HeartbeatService()
     {
-        string absolutePath = @"D:\DotNet\dotnet-course\HomeTasks\TextFileWriter";
+        string absolutePath = @"D:\DotNet\dotnet-course\HomeTasks\JsonLoggers";
         string folder = "data";
 
         _directoryPath = Path.Combine(absolutePath, folder);
@@ -18,27 +20,38 @@ public class HeartbeatService : IHeartbeatService
         Directory.CreateDirectory(_directoryPath);
     }
 
-    public string CreateMessage(DateTime dateTime)
+    public void WriteToConsole(Heartbeat heartbeat) => Console.WriteLine(
+        $"Date: {heartbeat.Date} Time: {heartbeat.Time} Message: {heartbeat.Message}");
+
+    public void WriteToFile(Heartbeat heartbeat)
     {
-        string date = dateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-        string time = dateTime.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
+        string fileName = heartbeat.Date;
 
-        string message = $"Date: {date} Time: {time} Messega: Server ishlamoqda";
+        string filePath = Path.Combine(
+            _directoryPath, $"{fileName}.json"
+        );
 
-        return message;
-    }
+        List<Heartbeat> heartbeats = [];
 
-    public void WriteToConsole(string message)
-    {
-        Console.WriteLine(message);
-    }
+        if (File.Exists(filePath))
+        {
+            string content = File.ReadAllText(filePath);
 
-    public void WriteToFile(string message, DateTime dateTime)
-    {
-        string fileName = dateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            heartbeats = JsonSerializer
+                .Deserialize<List<Heartbeat>>(content) ?? [];
+        }
 
-        string filePath = Path.Combine(_directoryPath, $"{fileName}.txt");
+        heartbeats.Add(heartbeat);
 
-        File.AppendAllText(filePath, message + Environment.NewLine);
+        var options = new JsonSerializerOptions
+        {
+            WriteIndented = true
+        };
+
+        string jsonString = JsonSerializer.Serialize(
+            heartbeats, options
+        );
+
+        File.WriteAllText(filePath, jsonString);
     }
 }

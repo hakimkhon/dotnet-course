@@ -1,4 +1,5 @@
 ﻿using HomeTasks.TextFileWriter.Heartbeats;
+
 internal class Program
 {
     private static void Main(string[] args)

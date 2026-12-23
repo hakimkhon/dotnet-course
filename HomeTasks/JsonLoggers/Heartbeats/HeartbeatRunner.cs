@@ -1,7 +1,9 @@
-namespace HomeTasks.TextFileWriter.Heartbeats;
+namespace HomeTasks.JsonLoggers.Heartbeats;
 
 using System;
 using System.Threading;
+using System.Globalization;
+using HomeTasks.JsonLoggers.Models;
 
 public class HeartbeatRunner
 {
@@ -22,11 +24,15 @@ public class HeartbeatRunner
     private void SendHeartbeat()
     {
         DateTime now = DateTime.Now;
+        Heartbeat heartbeat = new Heartbeat()
+        {
+            Date = now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            Time = now.ToString("HH:mm:ss", CultureInfo.InvariantCulture),
+            Message = "Server ishlamoqda"
+        };
 
-        string message = _heartbeatService.CreateMessage(now);
+        _heartbeatService.WriteToConsole(heartbeat);
 
-        _heartbeatService.WriteToConsole(message);
-
-        _heartbeatService.WriteToFile(message, now);
+        _heartbeatService.WriteToFile(heartbeat);
     }
 }

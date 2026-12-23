@@ -1,8 +1,11 @@
-namespace Homeworks.Models;
+namespace HomeTasks.JsonLoggers.Models;
 
 public class Heartbeat
 {
-    public string Data;
-    public string Time;
-    public string Messega;
+    // public string Date { get; set; }
+    // public string Time { get; set; }
+    // public string Message { get; set; }
+    public required string Date { get; set; }
+    public required string Time { get; set; }
+    public required string Message { get; set; }
 }

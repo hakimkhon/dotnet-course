@@ -1,10 +1,10 @@
-namespace HomeTasks.TextFileWriter.Heartbeats;
+namespace HomeTasks.JsonLoggers.Heartbeats;
+
+using HomeTasks.JsonLoggers.Models;
 
 public interface IHeartbeatService
 {
-    string CreateMessage(DateTime dateTime);
+    void WriteToConsole(Heartbeat heartbeat);
 
-    void WriteToConsole(string message);
-
-    void WriteToFile(string message, DateTime dateTime);
+    void WriteToFile(Heartbeat heartbeat);
 }
